@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="GL-PROG71990_A3/GL-PROG71990_A3.vcxproj" Id="3f11457f-f35b-481a-8852-70ef5c2f8b6f" />
+  <Project Path="GL-PROG71990_Test/GL-PROG71990_Test.vcxproj" />
+</Solution>
