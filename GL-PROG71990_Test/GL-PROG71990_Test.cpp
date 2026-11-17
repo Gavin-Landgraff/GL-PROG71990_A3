@@ -252,7 +252,7 @@ namespace GLPROG71990Test {
 			
 			str = str_to_lower(str);
 			char* result = check_palindrome(str);
-			char* expected_result = "Not Palindrome";
+			char* expected_result = "Palindrome";
 
 			Assert::AreEqual(expected_result, result);
 
@@ -261,15 +261,17 @@ namespace GLPROG71990Test {
 		}
 
 		TEST_METHOD(Not_palindrome_case_insensitive) {
-			char* str = NULL;
+			char* str = "pICklE";
 			
+			str = str_to_lower(str);
 			char* result = check_palindrome(str);
 			char* expected_result = "Not Palindrome";
 
 			Assert::AreEqual(expected_result, result);
+
+			free(str);
+			str = NULL;
 		}
-
-
 	};
 
 	TEST_CLASS(Question_3_Tests) {
