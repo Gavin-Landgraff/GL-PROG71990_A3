@@ -1,10 +1,33 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <ctype.h>
 
 #include "main.h"
 
+// ==================================== My Helper Functions ===================================
+char* str_to_lower(char* str) {
+	if (str == NULL) return NULL;
+
+	size_t len = strlen(str);
+	size_t size = len + 1;
+
+	char* strl = (char*)malloc(size * sizeof(char));
+	if (strl == NULL) return NULL;
+
+	for (size_t i = 0; i < len; i++) {
+		strl[i] = (char)tolower((unsigned char)str[i]);
+	}
+	strl[len] = '\0';
+
+	return strl;
+}
+
 // ==================================== Question Functions ====================================
-// Question 1
+// Question 1:
 void smallerOf(double* x, double* y) {
+	if (x == NULL || y == NULL) return;
+
 	if (*x < *y) {
 		*y = *x;
 	}
@@ -13,20 +36,37 @@ void smallerOf(double* x, double* y) {
 	} // else: do nothing, they are equal
 }
 
-// Question 2
+// Question 2:
+char* check_palindrome(char* str) {
+	if (str == NULL) return "Not Palindrome";
+
+	int len = strlen(str);
+	for (int i = 0; i < len; i++) {
+		if (!(str[i] == str[(len-1) - i])) {
+			return "Not Palindrome";
+		}
+	}
+
+	return "Palindrome";
+}
+
+// Question 3:
 
 
-// Question 3
-
-
-// Question 4
+// Question 4:
 
 
 // ========================================= Main =============================================
 int main(void) {
 	const char* SPACER = "===============================";
 
+	// Make unit tests following the testing strategies(and tools) presented in your 
+	// Projects I course for all of the following questions
+	// Be sure to include all the cases to make sure the function works for all possible values
+
 	// Question 1:
+	// 1. WA Function called SmallerOf(double x, double y) that replaces the contents of x and y
+	// with the smaller of the two values.
 	printf("%s Question 1 %s\n", SPACER, SPACER);
 
 	double x;
@@ -49,22 +89,62 @@ int main(void) {
 	printf("New y: %.2lf", y);
 
 	printf("\n\n\n");
-
+		
+	 
 	// Question 2:
+	// WAP that prints “Palindrome” if an inputted string is a palindrome.
+	// If the string is not a palindrome, it prints “Not Palindrome”
 	printf("%s Question 2 %s\n", SPACER, SPACER);
 
-	// Code Here
+	char* str2 = (char*) malloc(128 * sizeof(char));
+	if (str2 == NULL) return 1;
+
+	printf("Enter a string to check\n");
+	printf("if it is a palindrome: ");
+	scanf_s("%127s", str2, 128);
+
+	printf("\n");
+
+	char* str2_low = str_to_lower(str2);
+	char* palindrome_result = check_palindrome(str2_low);
+
+	printf("%s: %s", str2, palindrome_result);
+
+	free(str2);
+	str2 = NULL;
+
+	free(str2_low);
+	str2_low = NULL;
 
 	printf("\n\n\n");
 
 	// Question 3:
+	// WAP that finds the frequency of a given character in a string.The program should
+	// • Ask the user to enter a string(one word, no spaces). (scanf)
+	// • Ask for a single character to count.
+	// • Print how many times that character appears in the string.
+	// • Treat uppercase and lowercase letters as different characters.
 	printf("%s Question 3 %s\n", SPACER, SPACER);
 
-	// Code Here
+	char freq_c;
+	char* str3 = (char*)malloc(128 * sizeof(char));
+	if (str3 == NULL) return 1;
 
+	printf("Enter a string to check\n");
+	printf("the amount of\n");
+	printf("times a character appears: ");
+	scanf_s("%127s", str3, 128);
+
+
+	free(str3);
+	str3 = NULL;
 	printf("\n\n\n");
 
 	// Question 4:
+	// WA function that returns the sum of the
+	// largest and the smallest elements of 
+	// an array of doubles.
+
 	printf("%s Question 4 %s\n", SPACER, SPACER);
 
 	// Code Here
