@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "pch.h"
 #include "CppUnitTest.h"
 #include "..\GL-PROG71990_A3\main.h"
@@ -218,15 +220,56 @@ namespace GLPROG71990Test {
 
 	TEST_CLASS(Question_2_Tests) {
 		public:
-		TEST_METHOD(TestMethod2) {
-			double x = 1;
-			double y = 2;
-
-			double result = x + y;
-			double expected_result = 3;
+		TEST_METHOD(Check_NULL) {
+			char* str = NULL;
+			
+			char* result = check_palindrome(str);
+			char* expected_result = "Not Palindrome";
 
 			Assert::AreEqual(expected_result, result);
 		}
+
+		TEST_METHOD(Is_palindrome) {
+			char* str = "racecar";
+			
+			char* result = check_palindrome(str);
+			char* expected_result = "Palindrome";
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Not_palindrome) {
+			char* str = "pickle";
+			
+			char* result = check_palindrome(str);
+			char* expected_result = "Not Palindrome";
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Is_palindrome_case_insensitive) {
+			char* str = "rACeCAR";
+			
+			str = str_to_lower(str);
+			char* result = check_palindrome(str);
+			char* expected_result = "Not Palindrome";
+
+			Assert::AreEqual(expected_result, result);
+
+			free(str);
+			str = NULL;
+		}
+
+		TEST_METHOD(Not_palindrome_case_insensitive) {
+			char* str = NULL;
+			
+			char* result = check_palindrome(str);
+			char* expected_result = "Not Palindrome";
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+
 	};
 
 	TEST_CLASS(Question_3_Tests) {
