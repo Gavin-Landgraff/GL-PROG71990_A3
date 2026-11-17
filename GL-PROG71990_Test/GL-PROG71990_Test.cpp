@@ -285,6 +285,56 @@ namespace GLPROG71990Test {
 
 			Assert::AreEqual(expected_result, result);
 		}
+
+		TEST_METHOD(No_char_in_string) {
+			char* str = "Hello";
+			char ch = 'p';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = 0;
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Case_sensitivity) {
+			char* str = "Eeyore";
+			char ch = 'Y';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = 0;
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Case_sensitivity_mixed) {
+			char* str = "AAAaaaa";
+			char ch = 'a';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = 4;
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Case_sensitivity_mixed_2) {
+			char* str = "AAAaaaa";
+			char ch = 'A';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = 3;
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Standard_string_search) {
+			char* str = "Hello";
+			char ch = 'l';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = 2;
+
+			Assert::AreEqual(expected_result, result);
+		}
 	};
 
 	TEST_CLASS(Question_4_Tests) {
