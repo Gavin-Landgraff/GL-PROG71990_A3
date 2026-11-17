@@ -289,12 +289,12 @@ namespace GLPROG71990Test {
 
 	TEST_CLASS(Question_4_Tests) {
 		public:
-		TEST_METHOD(TestMethod2) {
-			double x = 1;
-			double y = 2;
+		TEST_METHOD(String_NULL) {
+			char* str = NULL;
+			char ch = 'l';
 
-			double result = x + y;
-			double expected_result = 3;
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = 0;
 
 			Assert::AreEqual(expected_result, result);
 		}

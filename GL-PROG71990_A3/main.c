@@ -40,7 +40,7 @@ void smallerOf(double* x, double* y) {
 char* check_palindrome(char* str) {
 	if (str == NULL) return "Not Palindrome";
 
-	int len = strlen(str);
+	int len = (int)strlen(str);
 	for (int i = 0; i < len; i++) {
 		if (!(str[i] == str[(len-1) - i])) {
 			return "Not Palindrome";
@@ -51,7 +51,17 @@ char* check_palindrome(char* str) {
 }
 
 // Question 3:
+int check_str_for_char_amount(char* str, char ch) {
+	int count = 0;
+	if (str == NULL) return count;
 
+	int len = (int)strlen(str);
+
+	for (int i = 0; i < len; i++) {
+		if (str[i] == ch) count++;
+	}
+	return count;
+}
 
 // Question 4:
 
@@ -134,7 +144,17 @@ int main(void) {
 	printf("the amount of\n");
 	printf("times a character appears: ");
 	scanf_s("%127s", str3, 128);
+	printf("\n");
 
+	printf("Enter a character to check the string for: ");
+	scanf_s(" %c", &freq_c);
+	printf("\n");
+
+	int occur_num = check_str_for_char_amount(str3, freq_c);
+
+	printf("String: %s\n", str3);
+	printf("Char: %c\n", freq_c);
+	printf("Number of occurances: %d\n", occur_num);
 
 	free(str3);
 	str3 = NULL;

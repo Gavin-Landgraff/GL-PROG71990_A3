@@ -8,7 +8,7 @@ char* str_to_lower(char* str);
 
 void smallerOf(double* x, double* y);
 char* check_palindrome(char* str);
-// dt name(dt var, dt var, dt var);
+int check_str_for_char_amount(char* str, char ch);
 // dt name(dt var, dt var, dt var);
 
 #ifdef __cplusplus
