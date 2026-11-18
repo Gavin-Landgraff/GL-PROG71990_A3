@@ -53,7 +53,7 @@ char* check_palindrome(char* str) {
 // Question 3:
 int check_str_for_char_amount(char* str, char ch) {
 	int count = 0;
-	if (str == NULL) return count;
+	if (str == NULL || ch == NULL) return count;
 
 	int len = (int)strlen(str);
 
@@ -64,7 +64,19 @@ int check_str_for_char_amount(char* str, char ch) {
 }
 
 // Question 4:
+double find_sum_min_max_of_arr(double* d_arr, int size) {
+	if (d_arr == NULL || size <= 0) return 0.0;
 
+	double min = d_arr[0];
+	double max = d_arr[0];
+
+	for (int i = 0; i < size; i++) {
+		if (d_arr[i] < min) min = d_arr[i];
+		if (d_arr[i] > max) max = d_arr[i];
+	}
+
+	return (double) min + max;
+}
 
 // ========================================= Main =============================================
 int main(void) {
@@ -127,7 +139,6 @@ int main(void) {
 	str2_low = NULL;
 
 	printf("\n\n\n");
-
 	// Question 3:
 	// WAP that finds the frequency of a given character in a string.The program should
 	// • Ask the user to enter a string(one word, no spaces). (scanf)
@@ -158,16 +169,71 @@ int main(void) {
 
 	free(str3);
 	str3 = NULL;
-	printf("\n\n\n");
 
+	printf("\n\n\n");
 	// Question 4:
 	// WA function that returns the sum of the
 	// largest and the smallest elements of 
 	// an array of doubles.
-
 	printf("%s Question 4 %s\n", SPACER, SPACER);
 
-	// Code Here
+	double* num_arr = (double*) malloc(32 * sizeof(double));
+	if (num_arr == NULL) return 1;
+
+	int want_enter_num = 1;
+	int num_arr_size = 0;
+	int expand_ans;
+	int num_arr_max_size = 32;
+	
+	do {
+		printf("Enter num_arr[%d](Type 12345 to quit): ", num_arr_size);
+		scanf_s("%lf", &num_arr[num_arr_size]);
+
+		if (num_arr[num_arr_size] == 12345) {
+			num_arr[num_arr_size] = 0;
+			want_enter_num = 0;
+			break;
+		}
+
+		num_arr_size++;
+
+		if (num_arr_size == num_arr_max_size) {
+			printf("Do you want to expand num_arr or\n");
+			printf("are you done entering values?(1 or 0): ");
+			scanf_s("%d", &expand_ans);
+
+			switch (expand_ans) {
+				case 1: {
+					size_t new_num_arr_max_size = (size_t)(num_arr_max_size * 1.5);
+					double* temp_ptr = (double*)realloc(num_arr, new_num_arr_max_size * sizeof(double));
+					if (temp_ptr == NULL) {
+						free(num_arr);
+						num_arr = NULL;
+						return 1;
+					}
+
+					num_arr = temp_ptr;
+					num_arr_max_size = (int)new_num_arr_max_size;
+					break;
+				}
+				case 0:
+					want_enter_num = 0;
+					break;
+				default:
+					want_enter_num = 0;
+					break;
+			}
+		}
+
+	} while (want_enter_num);
+
+	double num_arr_small_big_sum = find_sum_min_max_of_arr(num_arr, num_arr_size);
+
+	printf("\n\n");
+	printf("Sum of largest and and smallest elements in array: %.3lf", num_arr_small_big_sum);
+
+	free(num_arr);
+	num_arr = NULL;
 
 	printf("\n\n");
 	return 0;

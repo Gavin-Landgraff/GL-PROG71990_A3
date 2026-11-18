@@ -1,4 +1,6 @@
 #include <stdlib.h>
+#include <stdio.h>
+#include <string>
 
 #include "pch.h"
 #include "CppUnitTest.h"
@@ -340,13 +342,14 @@ namespace GLPROG71990Test {
 	TEST_CLASS(Question_4_Tests) {
 		public:
 		TEST_METHOD(TestMethod2) {
-			double x = 1;
-			double y = 2;
+			double num_arr_arr[3] = {-2.3, 0.1, 5.4};
+			double* num_arr = num_arr_arr;
+			int num_arr_size = 3;
 
-			double result = x + y;
-			double expected_result = 3;
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = 3.1;
 
-			Assert::AreEqual(expected_result, result);
+			Assert::AreEqual(expected_result, result, 0.00001);
 		}
 	};
 
