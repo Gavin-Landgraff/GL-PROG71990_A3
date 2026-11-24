@@ -14,209 +14,273 @@ namespace GLPROG71990Test {
 		TEST_METHOD(Check_equal_x_pos_y_pos) {
 			double x = 2;
 			double y = 2;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = 2;
 			double expected_y = 2;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_min_x_pos_y_pos) {
 			double x = 1;
 			double y = 2;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = 1;
 			double expected_y = 1;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_y_min_x_pos_y_pos) {
 			double x = 2;
 			double y = 1;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = 1;
 			double expected_y = 1;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_zero_y_zero) {
 			double x = 0;
 			double y = 0;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = 0;
 			double expected_y = 0;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_zero_y_pos) {
 			double x = 0;
 			double y = 2;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = 0;
 			double expected_y = 0;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_pos_y_zero) {
 			double x = 2;
 			double y = 0;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = 0;
 			double expected_y = 0;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_zero_y_neg) {
 			double x = 0;
 			double y = -2;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = -2;
 			double expected_y = -2;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_neg_y_zero) {
 			double x = -2;
 			double y = 0;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = -2;
 			double expected_y = -2;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_equal_x_neg_y_neg) {
 			double x = -2;
 			double y = -2;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = -2;
 			double expected_y = -2;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_min_x_neg_y_neg) {
 			double x = -2;
 			double y = -1;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = -2;
 			double expected_y = -2;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_y_min_x_neg_y_neg) {
 			double x = -1;
 			double y = -2;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = -2;
 			double expected_y = -2;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_x_min_x_neg_y_pos) {
 			double x = -1;
 			double y = 1;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = -1;
 			double expected_y = -1;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 
 		TEST_METHOD(Check_y_min_x_pos_y_neg) {
 			double x = 1;
 			double y = -1;
-
-			smallerOf(&x, &y);
+			int success_val = SmallerOf(&x, &y);
 
 			double result_x = x;
 			double result_y = y;
 
 			double expected_x = -1;
 			double expected_y = -1;
+			int expected_success_val = 0;
 
 			Assert::AreEqual(expected_x, result_x, 0.0001);
 			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
+		}
+
+		TEST_METHOD(Check_x_NULL_y_num) {
+			double x = -2;
+			double y = 2;
+			int success_val = SmallerOf(NULL, &y);
+
+			double result_x = x;
+			double result_y = y;
+
+			double expected_x = -2;
+			double expected_y = 2;
+			int expected_success_val = -1;
+
+			Assert::AreEqual(expected_x, result_x, 0.0001);
+			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
+		}
+
+		TEST_METHOD(Check_x_num_y_NULL) {
+			double x = -2;
+			double y = 2;
+			int success_val = SmallerOf(&x, NULL);
+
+			double result_x = x;
+			double result_y = y;
+
+			double expected_x = -2;
+			double expected_y = 2;
+			int expected_success_val = -1;
+
+			Assert::AreEqual(expected_x, result_x, 0.0001);
+			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
+		}
+
+		TEST_METHOD(Check_x_NULL_y_NULL) {
+			double x = -2;
+			double y = 2;
+			int success_val = SmallerOf(NULL, NULL);
+
+			double result_x = x;
+			double result_y = y;
+
+			double expected_x = -2;
+			double expected_y = 2;
+			int expected_success_val = -1;
+
+			Assert::AreEqual(expected_x, result_x, 0.0001);
+			Assert::AreEqual(expected_y, result_y, 0.0001);
+			Assert::AreEqual(expected_success_val, success_val);
 		}
 	};
 

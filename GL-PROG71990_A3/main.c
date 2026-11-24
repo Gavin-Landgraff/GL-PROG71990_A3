@@ -25,28 +25,31 @@ char* str_to_lower(char* str) {
 
 // ==================================== Question Functions ====================================
 // Question 1:
-void smallerOf(double* x, double* y) {
-	if (x == NULL || y == NULL) return;
+int SmallerOf(double* x, double* y) {
+	if (x == NULL || y == NULL) return -1; // Failed
 
 	if (*x < *y) {
 		*y = *x;
 	}
 	else if (*y < *x) {
 		*x = *y;
-	} // else: do nothing, they are equal
+	}
+	// else: do nothing, they are equal
+
+	return 0; // Success
 }
 
 // Question 2:
 char* check_palindrome(char* str) {
 	if (str == NULL) return "Not Palindrome";
 
-	int len = (int)strlen(str);
+	int len = (int) strlen(str);
+
 	for (int i = 0; i < len; i++) {
 		if (!(str[i] == str[(len-1) - i])) {
 			return "Not Palindrome";
 		}
 	}
-
 	return "Palindrome";
 }
 
@@ -105,7 +108,7 @@ int main(void) {
 	printf("Original y: %.2lf", y);
 	printf("\n\n");
 
-	smallerOf(&x, &y);
+	SmallerOf(&x, &y);
 
 	printf("New x: %.2lf\n", x);
 	printf("New y: %.2lf", y);
