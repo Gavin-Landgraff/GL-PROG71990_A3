@@ -1,9 +1,12 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <ctype.h>
 
 #include "main.h"
+
+#define  SPACER "==============================="
 
 // ==================================== My Helper Functions ===================================
 char* str_to_lower(char* str) {
@@ -46,7 +49,10 @@ char* check_palindrome(char* str) {
 	int len = (int) strlen(str);
 
 	for (int i = 0; i < len; i++) {
-		if (!(str[i] == str[(len-1) - i])) {
+		char str_ch_low_left = tolower(str[i]);
+		char str_ch_low_right = tolower(str[(len - 1) - i]);
+
+		if (str_ch_low_left != str_ch_low_right) {
 			return "Not Palindrome";
 		}
 	}
@@ -55,9 +61,9 @@ char* check_palindrome(char* str) {
 
 // Question 3:
 int check_str_for_char_amount(char* str, char ch) {
-	int count = 0;
-	if (str == NULL || ch == NULL) return count;
+	if (str == NULL || ch == '\0') return -1;
 
+	int count = 0;
 	int len = (int)strlen(str);
 
 	for (int i = 0; i < len; i++) {
@@ -68,7 +74,7 @@ int check_str_for_char_amount(char* str, char ch) {
 
 // Question 4:
 double find_sum_min_max_of_arr(double* d_arr, int size) {
-	if (d_arr == NULL || size <= 0) return 0.0;
+	if (d_arr == NULL || size <= 0) return -255.6432168421;
 
 	double min = d_arr[0];
 	double max = d_arr[0];
@@ -83,7 +89,7 @@ double find_sum_min_max_of_arr(double* d_arr, int size) {
 
 // ========================================= Main =============================================
 int main(void) {
-	const char* SPACER = "===============================";
+	//const char* SPACER = "===============================";
 
 	// Make unit tests following the testing strategies(and tools) presented in your 
 	// Projects I course for all of the following questions
@@ -114,8 +120,6 @@ int main(void) {
 	printf("New y: %.2lf", y);
 
 	printf("\n\n\n");
-		
-	 
 	// Question 2:
 	// WAP that prints “Palindrome” if an inputted string is a palindrome.
 	// If the string is not a palindrome, it prints “Not Palindrome”
@@ -130,16 +134,12 @@ int main(void) {
 
 	printf("\n");
 
-	char* str2_low = str_to_lower(str2);
-	char* palindrome_result = check_palindrome(str2_low);
+	char* palindrome_result = check_palindrome(str2);
 
 	printf("%s: %s", str2, palindrome_result);
 
 	free(str2);
 	str2 = NULL;
-
-	free(str2_low);
-	str2_low = NULL;
 
 	printf("\n\n\n");
 	// Question 3:
@@ -168,7 +168,7 @@ int main(void) {
 
 	printf("String: %s\n", str3);
 	printf("Char: %c\n", freq_c);
-	printf("Number of occurances: %d\n", occur_num);
+	printf("Number of occurances: %d", occur_num);
 
 	free(str3);
 	str3 = NULL;
@@ -180,14 +180,71 @@ int main(void) {
 	// an array of doubles.
 	printf("%s Question 4 %s\n", SPACER, SPACER);
 
-	double* num_arr = (double*) malloc(32 * sizeof(double));
+	double* num_arr = (double*) malloc(1024 * sizeof(double));
+	if (num_arr == NULL) return 1;
+
+	bool want_enter_num = true;
+	bool valid_arr_ans = false;
+	int num_arr_size = 0;
+	char invalid_ch;
+	
+	do {
+		printf("Enter num_arr[%d](Type 12345 to quit): ", num_arr_size);
+		int scanf_result = scanf_s("%lf", &num_arr[num_arr_size]);
+
+		if (scanf_result == 0) {
+			printf("Error, input must be a number.\n");
+
+			while ((invalid_ch = getchar()) != '\n' && invalid_ch != EOF);
+			num_arr[num_arr_size] = 0;
+			continue;
+		}
+	} while (!valid_arr_ans);
+
+	do {
+		printf("Enter num_arr[%d](Type 12345 to quit): ", num_arr_size);
+		int scanf_result = scanf_s("%lf", &num_arr[num_arr_size]);
+
+		if (scanf_result == 0) {
+			printf("Error, input must be a number.\n");
+
+			while ((invalid_ch = getchar()) != '\n' && invalid_ch != EOF);
+			num_arr[num_arr_size] = 0;
+			continue;
+		}
+
+		if (num_arr[num_arr_size] == 12345) {
+			num_arr[num_arr_size] = 0;
+			want_enter_num = false;
+			break;
+		}
+
+		num_arr_size++;
+	} while (want_enter_num);
+
+	double num_arr_small_big_sum = find_sum_min_max_of_arr(num_arr, num_arr_size);
+
+	printf("\n\n");
+	printf("Sum of largest and and smallest elements in array: %.3lf", num_arr_small_big_sum);
+
+	free(num_arr);
+	num_arr = NULL;
+
+	printf("\n\n");
+	return 0;
+}
+
+void old_question_4_code() {
+	printf("%s Question 4 %s\n", SPACER, SPACER);
+
+	double* num_arr = (double*)malloc(32 * sizeof(double));
 	if (num_arr == NULL) return 1;
 
 	int want_enter_num = 1;
 	int num_arr_size = 0;
 	int expand_ans;
 	int num_arr_max_size = 32;
-	
+
 	do {
 		printf("Enter num_arr[%d](Type 12345 to quit): ", num_arr_size);
 		scanf_s("%lf", &num_arr[num_arr_size]);
@@ -206,25 +263,24 @@ int main(void) {
 			scanf_s("%d", &expand_ans);
 
 			switch (expand_ans) {
-				case 1: {
-					size_t new_num_arr_max_size = (size_t)(num_arr_max_size * 1.5);
-					double* temp_ptr = (double*)realloc(num_arr, new_num_arr_max_size * sizeof(double));
-					if (temp_ptr == NULL) {
-						free(num_arr);
-						num_arr = NULL;
-						return 1;
-					}
-
-					num_arr = temp_ptr;
-					num_arr_max_size = (int)new_num_arr_max_size;
-					break;
+			case 1: {
+				size_t new_num_arr_max_size = (size_t)(num_arr_max_size * 1.5);
+				double* temp_ptr = (double*)realloc(num_arr, new_num_arr_max_size * sizeof(double));
+				if (temp_ptr == NULL) {
+					free(num_arr);
+					return 1;
 				}
-				case 0:
-					want_enter_num = 0;
-					break;
-				default:
-					want_enter_num = 0;
-					break;
+
+				num_arr = temp_ptr;
+				num_arr_max_size = (int)new_num_arr_max_size;
+				break;
+			}
+			case 0:
+				want_enter_num = 0;
+				break;
+			default:
+				want_enter_num = 0;
+				break;
 			}
 		}
 
@@ -237,7 +293,4 @@ int main(void) {
 
 	free(num_arr);
 	num_arr = NULL;
-
-	printf("\n\n");
-	return 0;
 }

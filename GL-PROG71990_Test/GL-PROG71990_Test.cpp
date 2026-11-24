@@ -347,7 +347,27 @@ namespace GLPROG71990Test {
 			char ch = 'l';
 
 			int result = check_str_for_char_amount(str, ch);
-			int expected_result = 0;
+			int expected_result = -1;
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Char_null_terminator) {
+			char* str = "Hello";
+			char ch = '\0';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = -1;
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(String_NULL_and_char_null_terminator) {
+			char* str = NULL;
+			char ch = '\0';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = -1;
 
 			Assert::AreEqual(expected_result, result);
 		}
