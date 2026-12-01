@@ -316,27 +316,19 @@ namespace GLPROG71990Test {
 		TEST_METHOD(Is_palindrome_case_insensitive) {
 			char* str = "rACeCAR";
 			
-			str = str_to_lower(str);
 			char* result = check_palindrome(str);
 			char* expected_result = "Palindrome";
 
 			Assert::AreEqual(expected_result, result);
-
-			free(str);
-			str = NULL;
 		}
 
 		TEST_METHOD(Not_palindrome_case_insensitive) {
 			char* str = "pICklE";
 			
-			str = str_to_lower(str);
 			char* result = check_palindrome(str);
 			char* expected_result = "Not Palindrome";
 
 			Assert::AreEqual(expected_result, result);
-
-			free(str);
-			str = NULL;
 		}
 	};
 
@@ -372,9 +364,19 @@ namespace GLPROG71990Test {
 			Assert::AreEqual(expected_result, result);
 		}
 
-		TEST_METHOD(No_char_in_string) {
+		TEST_METHOD(Char_in_string) {
 			char* str = "Hello";
-			char ch = 'p';
+			char ch = 'l';
+
+			int result = check_str_for_char_amount(str, ch);
+			int expected_result = 2;
+
+			Assert::AreEqual(expected_result, result);
+		}
+
+		TEST_METHOD(Char_in_string_case_sensitivity) {
+			char* str = "Eeyore";
+			char ch = 'Y';
 
 			int result = check_str_for_char_amount(str, ch);
 			int expected_result = 0;
@@ -382,9 +384,9 @@ namespace GLPROG71990Test {
 			Assert::AreEqual(expected_result, result);
 		}
 
-		TEST_METHOD(Case_sensitivity) {
-			char* str = "Eeyore";
-			char ch = 'Y';
+		TEST_METHOD(No_char_in_string) {
+			char* str = "Hello";
+			char ch = 'p';
 
 			int result = check_str_for_char_amount(str, ch);
 			int expected_result = 0;
@@ -412,12 +414,12 @@ namespace GLPROG71990Test {
 			Assert::AreEqual(expected_result, result);
 		}
 
-		TEST_METHOD(Standard_string_search) {
-			char* str = "Hello";
-			char ch = 'l';
+		TEST_METHOD(Empty_string) {
+			char* str = "";
+			char ch = 'a';
 
 			int result = check_str_for_char_amount(str, ch);
-			int expected_result = 2;
+			int expected_result = 0;
 
 			Assert::AreEqual(expected_result, result);
 		}
@@ -426,9 +428,8 @@ namespace GLPROG71990Test {
 	TEST_CLASS(Question_4_Tests) {
 		public:
 		TEST_METHOD(TestMethod2) {
-			double num_arr_arr[3] = {-2.3, 0.1, 5.4};
-			double* num_arr = num_arr_arr;
-			int num_arr_size = 3;
+			const int num_arr_size = 3;
+			double num_arr[num_arr_size] = {-2.3, 0.1, 5.4};
 
 			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
 			double expected_result = 3.1;

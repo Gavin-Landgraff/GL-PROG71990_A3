@@ -8,7 +8,8 @@
 
 #define  SPACER "==============================="
 
-// ==================================== My Helper Functions ===================================
+// =================================== My Helper Function(s) ==================================
+// No longer used
 char* str_to_lower(char* str) {
 	if (str == NULL) return NULL;
 
@@ -30,7 +31,11 @@ char* str_to_lower(char* str) {
 // Question 1:
 int SmallerOf(double* x, double* y) {
 	if (x == NULL || y == NULL) return -1; // Failed
-
+	
+	// Dereference the addresses of variables
+	// and compare the values to find
+	// the smaller one.
+	// Then set the large value to the smaller value
 	if (*x < *y) {
 		*y = *x;
 	}
@@ -44,15 +49,30 @@ int SmallerOf(double* x, double* y) {
 
 // Question 2:
 char* check_palindrome(char* str) {
+	// Nothing technicially is a palindrome,
+	// but the string being NULL should return something a kin to
+	// an error value, so it returns Not a Palindrome
 	if (str == NULL) return "Not Palindrome";
 
+	// Get the length of the string
+	// Empty string returns Palindrome
 	int len = (int) strlen(str);
 
-	for (int i = 0; i < len; i++) {
-		char str_ch_low_left = tolower(str[i]);
-		char str_ch_low_right = tolower(str[(len - 1) - i]);
+	// Loop through half the length.
+	// The left and right sides meet in the middle.
+	// There is no need to search the whole string.
+	// It will overlap.
+	// If it's length is even: ABC CBA: A(L) == A(R), B(L) == B(R),C(L) == C(R), therefore palindrome.
+	// If it's length is odd: ABC D CBA: A(L) == A(R), B(L) == B(R),C(L) == C(R), therefore palindrome.
+	// No need to check D since it is the middle and there is only one of it.
+	for (int i = 0; i < len/2; i++) {
+		// Uses tolower to make the input and result case insensitive
+		char char_from_left = (char)tolower((int)str[i]);
+		char char_from_right = (char)tolower((int)str[(len - 1) - i]);
 
-		if (str_ch_low_left != str_ch_low_right) {
+		// If at any point, the left and right chars aren't equal,
+		// the string is not a palindrome
+		if (char_from_left != char_from_right) { 
 			return "Not Palindrome";
 		}
 	}
@@ -61,11 +81,15 @@ char* check_palindrome(char* str) {
 
 // Question 3:
 int check_str_for_char_amount(char* str, char ch) {
+	// -1 isn't a possible count so it's the perfect error value
 	if (str == NULL || ch == '\0') return -1;
 
 	int count = 0;
 	int len = (int)strlen(str);
 
+	// Compare all chars in the string to 
+	// the selected char and count the 
+	// number of occurrences
 	for (int i = 0; i < len; i++) {
 		if (str[i] == ch) count++;
 	}
@@ -74,23 +98,27 @@ int check_str_for_char_amount(char* str, char ch) {
 
 // Question 4:
 double find_sum_min_max_of_arr(double* d_arr, int size) {
-	if (d_arr == NULL || size <= 0) return -255.6432168421;
+	// Returns an oddly specific error value: 128, 64, 32, 16, 8, 4, 2, 1
+	// Since that exact number occuring is extremely unlikely
+	if (d_arr == NULL || size <= 0) return -128.6432168421;
 
+	// Set the min and max to the first element
 	double min = d_arr[0];
 	double max = d_arr[0];
 
 	for (int i = 0; i < size; i++) {
+		// Ressign min and max values if
+		// a smaller or larger value is found
 		if (d_arr[i] < min) min = d_arr[i];
 		if (d_arr[i] > max) max = d_arr[i];
 	}
 
+	// Returns the sum of the min and max numbers of the array as requested
 	return (double) min + max;
 }
 
 // ========================================= Main =============================================
 int main(void) {
-	//const char* SPACER = "===============================";
-
 	// Make unit tests following the testing strategies(and tools) presented in your 
 	// Projects I course for all of the following questions
 	// Be sure to include all the cases to make sure the function works for all possible values
@@ -119,6 +147,7 @@ int main(void) {
 	printf("New x: %.2lf\n", x);
 	printf("New y: %.2lf", y);
 
+
 	printf("\n\n\n");
 	// Question 2:
 	// WAP that prints “Palindrome” if an inputted string is a palindrome.
@@ -141,9 +170,11 @@ int main(void) {
 	free(str2);
 	str2 = NULL;
 
+
 	printf("\n\n\n");
 	// Question 3:
-	// WAP that finds the frequency of a given character in a string.The program should
+	// WAP that finds the frequency of a given character in a string.
+	// The program should:
 	// • Ask the user to enter a string(one word, no spaces). (scanf)
 	// • Ask for a single character to count.
 	// • Print how many times that character appears in the string.
@@ -173,6 +204,7 @@ int main(void) {
 	free(str3);
 	str3 = NULL;
 
+
 	printf("\n\n\n");
 	// Question 4:
 	// WA function that returns the sum of the
@@ -180,117 +212,57 @@ int main(void) {
 	// an array of doubles.
 	printf("%s Question 4 %s\n", SPACER, SPACER);
 
+	// Allocate enough memory for many values to be entered to the array
 	double* num_arr = (double*) malloc(1024 * sizeof(double));
 	if (num_arr == NULL) return 1;
 
 	bool want_enter_num = true;
-	bool valid_arr_ans = false;
 	int num_arr_size = 0;
-	char invalid_ch;
+	int invalid_buffer;
 	
 	do {
-		printf("Enter num_arr[%d](Type 12345 to quit): ", num_arr_size);
+		// Notify user every input of sentinal value since 
+		// putting it once at the start would be
+		// hard to find as the program console gets "long".
+		printf("(Type 12345 to quit)\n");
+		printf("Enter num_arr[%d]: ", num_arr_size);
 		int scanf_result = scanf_s("%lf", &num_arr[num_arr_size]);
 
-		if (scanf_result == 0) {
+		// Error handling for non numbers
+		if (scanf_result == 0 || scanf_result == EOF) {
 			printf("Error, input must be a number.\n");
 
-			while ((invalid_ch = getchar()) != '\n' && invalid_ch != EOF);
-			num_arr[num_arr_size] = 0;
-			continue;
-		}
-	} while (!valid_arr_ans);
-
-	do {
-		printf("Enter num_arr[%d](Type 12345 to quit): ", num_arr_size);
-		int scanf_result = scanf_s("%lf", &num_arr[num_arr_size]);
-
-		if (scanf_result == 0) {
-			printf("Error, input must be a number.\n");
-
-			while ((invalid_ch = getchar()) != '\n' && invalid_ch != EOF);
+			while ((invalid_buffer = getchar()) != '\n' && invalid_buffer != EOF);
 			num_arr[num_arr_size] = 0;
 			continue;
 		}
 
-		if (num_arr[num_arr_size] == 12345) {
+		// Exit input loop if the sentinal value is reached
+		if (num_arr[num_arr_size] == 12345.0) {
 			num_arr[num_arr_size] = 0;
 			want_enter_num = false;
 			break;
 		}
 
+		// Increment size of the array at the end as to not
+		// interfere with the sentinal value exit logic
 		num_arr_size++;
+		printf("\n");
 	} while (want_enter_num);
 
+	// Retrieve the sum of the max and min elements of the array
 	double num_arr_small_big_sum = find_sum_min_max_of_arr(num_arr, num_arr_size);
 
-	printf("\n\n");
+	printf("\n");
+
+	// Display the sum
 	printf("Sum of largest and and smallest elements in array: %.3lf", num_arr_small_big_sum);
 
 	free(num_arr);
 	num_arr = NULL;
 
+	// Exit and End banner
 	printf("\n\n");
+	printf("%s=== END %s====", SPACER, SPACER);
 	return 0;
-}
-
-void old_question_4_code() {
-	printf("%s Question 4 %s\n", SPACER, SPACER);
-
-	double* num_arr = (double*)malloc(32 * sizeof(double));
-	if (num_arr == NULL) return 1;
-
-	int want_enter_num = 1;
-	int num_arr_size = 0;
-	int expand_ans;
-	int num_arr_max_size = 32;
-
-	do {
-		printf("Enter num_arr[%d](Type 12345 to quit): ", num_arr_size);
-		scanf_s("%lf", &num_arr[num_arr_size]);
-
-		if (num_arr[num_arr_size] == 12345) {
-			num_arr[num_arr_size] = 0;
-			want_enter_num = 0;
-			break;
-		}
-
-		num_arr_size++;
-
-		if (num_arr_size == num_arr_max_size) {
-			printf("Do you want to expand num_arr or\n");
-			printf("are you done entering values?(1 or 0): ");
-			scanf_s("%d", &expand_ans);
-
-			switch (expand_ans) {
-			case 1: {
-				size_t new_num_arr_max_size = (size_t)(num_arr_max_size * 1.5);
-				double* temp_ptr = (double*)realloc(num_arr, new_num_arr_max_size * sizeof(double));
-				if (temp_ptr == NULL) {
-					free(num_arr);
-					return 1;
-				}
-
-				num_arr = temp_ptr;
-				num_arr_max_size = (int)new_num_arr_max_size;
-				break;
-			}
-			case 0:
-				want_enter_num = 0;
-				break;
-			default:
-				want_enter_num = 0;
-				break;
-			}
-		}
-
-	} while (want_enter_num);
-
-	double num_arr_small_big_sum = find_sum_min_max_of_arr(num_arr, num_arr_size);
-
-	printf("\n\n");
-	printf("Sum of largest and and smallest elements in array: %.3lf", num_arr_small_big_sum);
-
-	free(num_arr);
-	num_arr = NULL;
 }
