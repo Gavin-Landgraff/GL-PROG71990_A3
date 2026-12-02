@@ -6,6 +6,8 @@
 #include "CppUnitTest.h"
 #include "..\GL-PROG71990_A3\main.h"
 
+#define Q4_ERR_VAL -128.6432168421
+
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace GLPROG71990Test {
@@ -427,16 +429,105 @@ namespace GLPROG71990Test {
 
 	TEST_CLASS(Question_4_Tests) {
 		public:
-		TEST_METHOD(TestMethod2) {
+		TEST_METHOD(NULL_array) {
 			const int num_arr_size = 3;
-			double num_arr[num_arr_size] = {-2.3, 0.1, 5.4};
+			double* num_arr = NULL;
 
 			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
-			double expected_result = 3.1;
+			double expected_result = Q4_ERR_VAL;
 
 			Assert::AreEqual(expected_result, result, 0.00001);
 		}
+
+		TEST_METHOD(Size_0_array) {
+			const int num_arr_size = 0;
+			double num_arr[3] = {-2, 0, 1};
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = Q4_ERR_VAL;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
+		TEST_METHOD(Size_less_than_0_array) {
+			const int num_arr_size = -2;
+			double num_arr[3] = {-2, 0, 1};
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = Q4_ERR_VAL;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
+		TEST_METHOD(NULL_array_and_Size_0_array) {
+			const int num_arr_size = 0;
+			double* num_arr = NULL;
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = Q4_ERR_VAL;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
+		TEST_METHOD(All_zeros) {
+			const int num_arr_size = 3;
+			double num_arr[num_arr_size] = {0, 0, 0};
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = 0;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
+		TEST_METHOD(Zero_min_and_pos_max) {
+			const int num_arr_size = 3;
+			double num_arr[num_arr_size] = { 0, 3, 5 };
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = 5;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
+		TEST_METHOD(Neg_min_and_zero_max) {
+			const int num_arr_size = 3;
+			double num_arr[num_arr_size] = { 0, -2, -5 };
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = -5;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
+		TEST_METHOD(pos_min_and_pos_max) {
+			const int num_arr_size = 3;
+			double num_arr[num_arr_size] = { 2, 3, 5 };
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = 7;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
+		TEST_METHOD(Neg_min_and_pos_max) {
+			const int num_arr_size = 3;
+			double num_arr[num_arr_size] = {-2, 0, 5};
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = 3;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+		
+		TEST_METHOD(Neg_min_and_neg_max) {
+			const int num_arr_size = 3;
+			double num_arr[num_arr_size] = {-2, -3, -5};
+
+			double result = find_sum_min_max_of_arr(num_arr, num_arr_size);
+			double expected_result = -7;
+
+			Assert::AreEqual(expected_result, result, 0.00001);
+		}
+
 	};
-
-
 }
